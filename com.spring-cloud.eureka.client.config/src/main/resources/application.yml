@@ -1,0 +1,20 @@
+server:
+  port: 18080
+
+spring:
+  profiles:
+    active: native # 로컬 파일 시스템
+                   # → Git 저장소가 아닌 로컬(classpath 혹은 디렉토리)에서 설정 파일을 읽음
+                   # → 개발 환경(local)에서 자주 사용, 실서비스에서는 git으로 전환함
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/config-repo # 실제 설정 파일(yml, properties 등)이 저장된 위치
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:19090/eureka/  # Eureka 서버의 URL을 지정
