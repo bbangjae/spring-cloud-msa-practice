@@ -8,6 +8,11 @@ management:
   tracing:
     sampling:
       probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: refresh
+
 
 
 message: "product-service local message update"
